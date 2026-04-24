@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Data Dumper - Browser Extension for Web Scraping and OSINT</title>
+  <meta name="description" content="Data Dumper is a browser extension for extracting structured data from web pages. Scraping, OSINT tools, evidence collection, and multi-format export. Available for Chrome and Firefox.">
+  <meta property="og:title" content="Data Dumper">
+  <meta property="og:description" content="Browser extension for web scraping, OSINT, and evidence collection.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://data-dumper.com">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Nav -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="/" class="nav-brand">
+        <svg class="nav-logo" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg">
+          <rect width="128" height="128" rx="16" fill="#111111"/>
+          <text x="64" y="72" font-family="Arial, Helvetica, sans-serif" font-size="56" font-weight="bold" fill="#f5f0eb" text-anchor="middle" dominant-baseline="central">DD</text>
+        </svg>
+        <span>Data Dumper</span>
+      </a>
+      <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#osint">OSINT</a>
+        <a href="#export">Export</a>
+        <a href="#install">Install</a>
+        <a href="https://github.com/Data-Dumper-Extension/data-dumper" class="nav-github">GitHub</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <h1>Extract structured data from any web page</h1>
+      <p class="hero-sub">Data Dumper is a browser extension for scraping, OSINT reconnaissance, and evidence collection. Open source. Available for Chrome and Firefox.</p>
+      <div class="hero-actions">
+        <a href="#install" class="btn btn-primary">Get Started</a>
+        <a href="https://github.com/Data-Dumper-Extension/data-dumper" class="btn btn-secondary">View Source</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section id="features" class="section">
+    <div class="container">
+      <h2>Scraping Features</h2>
+      <p class="section-sub">Two modes of operation. Full Page Scan extracts everything automatically. Manual Selection gives you precise control over what gets captured.</p>
+
+      <div class="grid">
+        <div class="card">
+          <h3>Full Page Scan</h3>
+          <p>One-click extraction of all entities, links, tables, and images on the page. No element picking or configuration needed.</p>
+        </div>
+        <div class="card">
+          <h3>Manual Element Selection</h3>
+          <p>Click elements directly on the page to define data columns. Rename, reorder, or disable columns before scraping.</p>
+        </div>
+        <div class="card">
+          <h3>Pagination</h3>
+          <p>Pick the "Next" button and Data Dumper navigates through pages automatically, collecting and deduplicating results.</p>
+        </div>
+        <div class="card">
+          <h3>Infinite Scroll</h3>
+          <p>Scrolls to the bottom of the page repeatedly, waits for new content to load, and collects everything it finds.</p>
+        </div>
+        <div class="card">
+          <h3>Dynamic Content</h3>
+          <p>Waits for JavaScript-rendered content to settle before extracting. Uses mutation observation to detect when the page is stable.</p>
+        </div>
+        <div class="card">
+          <h3>Evidence Chain</h3>
+          <p>Attach source URL, timestamp, SHA-256 hash, and user agent to every export. Basic chain of custody for collected data.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OSINT -->
+  <section id="osint" class="section section-alt">
+    <div class="container">
+      <h2>OSINT Tools</h2>
+      <p class="section-sub">Standalone tools for reconnaissance and data collection, independent of the scraper.</p>
+
+      <div class="grid">
+        <div class="card">
+          <h3>Entity Extraction</h3>
+          <p>Regex-based scanning for emails, phone numbers, URLs, social handles, IP addresses, and cryptocurrency wallets. Includes false-positive filtering.</p>
+        </div>
+        <div class="card">
+          <h3>Link Harvester</h3>
+          <p>Collects all links on the page and classifies them as internal, external, mailto, or tel. Sorted by domain for quick analysis.</p>
+        </div>
+        <div class="card">
+          <h3>Table Detection</h3>
+          <p>Finds HTML tables on the page, reports their dimensions, and extracts any of them into structured rows with one click.</p>
+        </div>
+        <div class="card">
+          <h3>Image Extraction</h3>
+          <p>Pulls image URLs, alt text, and dimensions. Filter by minimum size or require alt text to narrow results.</p>
+        </div>
+        <div class="card">
+          <h3>Page Snapshot</h3>
+          <p>Captures the full page HTML and a visible-area screenshot. Timestamped with SHA-256 hash for integrity verification.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Export -->
+  <section id="export" class="section">
+    <div class="container">
+      <h2>Export Formats</h2>
+      <p class="section-sub">Get your data out in whatever format you need.</p>
+
+      <div class="export-grid">
+        <div class="export-item">
+          <span class="export-label">CSV</span>
+          <p>Comma-separated values with proper quoting and escaping.</p>
+        </div>
+        <div class="export-item">
+          <span class="export-label">Excel</span>
+          <p>XML Spreadsheet format compatible with Excel and LibreOffice. Includes an Evidence sheet when enabled.</p>
+        </div>
+        <div class="export-item">
+          <span class="export-label">XML</span>
+          <p>Structured XML with row elements and tagged fields.</p>
+        </div>
+        <div class="export-item">
+          <span class="export-label">JSON</span>
+          <p>Raw JSON with evidence metadata. Full scans export all categories as separate keys.</p>
+        </div>
+        <div class="export-item">
+          <span class="export-label">Clipboard</span>
+          <p>Tab-separated text for pasting directly into spreadsheets.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Install -->
+  <section id="install" class="section section-alt">
+    <div class="container">
+      <h2>Installation</h2>
+      <p class="section-sub">Load the extension directly from the source code. No store listing required.</p>
+
+      <div class="install-grid">
+        <div class="install-card">
+          <h3>Chrome</h3>
+          <ol>
+            <li>Navigate to <code>chrome://extensions</code></li>
+            <li>Toggle <strong>Developer mode</strong> on</li>
+            <li>Click <strong>Load unpacked</strong></li>
+            <li>Select the <code>chrome/</code> directory</li>
+          </ol>
+        </div>
+        <div class="install-card">
+          <h3>Firefox</h3>
+          <ol>
+            <li>Navigate to <code>about:debugging#/runtime/this-firefox</code></li>
+            <li>Click <strong>Load Temporary Add-on</strong></li>
+            <li>Select <code>firefox/manifest.json</code></li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="install-cta">
+        <a href="https://github.com/Data-Dumper-Extension/data-dumper" class="btn btn-primary">Download from GitHub</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <svg class="footer-logo" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg">
+          <rect width="128" height="128" rx="16" fill="#111111"/>
+          <text x="64" y="72" font-family="Arial, Helvetica, sans-serif" font-size="56" font-weight="bold" fill="#f5f0eb" text-anchor="middle" dominant-baseline="central">DD</text>
+        </svg>
+        <span>Data Dumper</span>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/Data-Dumper-Extension/data-dumper">GitHub</a>
+        <a href="https://buymeacoffee.com/datadumper">Support the Project</a>
+      </div>
+      <p class="footer-license">Licensed under the <a href="https://github.com/Data-Dumper-Extension/data-dumper/blob/main/LICENSE">GNU AGPL v3.0</a></p>
+    </div>
+  </footer>
+
+</body>
+</html>
